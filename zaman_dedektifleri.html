@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zaman Dedektifleri — Past Simple vs Past Continuous</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#8b5cf6;--muted:#94a3b8;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box;font-family:Arial, sans-serif}
+    body{margin:0;background:linear-gradient(180deg,#071029 0%,#071a2f 60%);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+    .wrap{width:100%;max-width:980px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#021024}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    button{padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021024;font-weight:600;border:none}
+    .question{margin-top:12px;padding:12px;background:var(--glass);border-radius:10px}
+    .answers{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .scoreboard{display:flex;flex-direction:column;gap:10px}
+    .stat{display:flex;justify-content:space-between;color:var(--muted)}
+    textarea{width:100%;min-height:120px;padding:10px;border-radius:8px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">ZD</div>
+      <div>
+        <h1>Zaman Dedektifleri</h1>
+        <p class="lead">Past Simple ve Past Continuous Oyun Sitesi</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <div class="controls">
+          <button id="newQuestion" class="primary">Yeni Soru</button>
+        </div>
+        <div id="gameArea"></div>
+      </main>
+
+      <aside class="card">
+        <div class="scoreboard">
+          <div class="stat"><strong>Puan</strong><strong id="score">0</strong></div>
+          <div class="stat"><span>Doğru</span><span id="correct">0</span></div>
+          <div class="stat"><span>Yanlış</span><span id="wrong">0</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {q: "While I was watching TV, the phone ___ (ring).", a: "rang"},
+      {q: "She ___ (walk) to school when she saw the accident.", a: "was walking"},
+      {q: "They were playing football when it ___ (start) to rain.", a: "started"},
+      {q: "I was reading a book when the cat ___ (jump) on my lap.", a: "jumped"}
+    ];
+
+    let score=0, correct=0, wrong=0;
+
+    const gameArea = document.getElementById("gameArea");
+
+    function newQuestion(){
+      const q = questions[Math.floor(Math.random()*questions.length)];
+      gameArea.innerHTML = `
+        <div class="question">
+          <p>${q.q}</p>
+          <input id="answer" placeholder="Cevabını yaz">
+          <button onclick="check('${q.a}')">Kontrol Et</button>
+        </div>
+      `;
+    }
+
+    function check(correctAnswer){
+      const user = document.getElementById("answer").value.toLowerCase();
+      if(user === correctAnswer){
+        score+=10; correct++;
+        alert("✅ Doğru!");
+      } else {
+        score-=5; wrong++;
+        alert("❌ Yanlış! Doğru cevap: " + correctAnswer);
+      }
+      document.getElementById("score").innerText = score;
+      document.getElementById("correct").innerText = correct;
+      document.getElementById("wrong").innerText = wrong;
+      newQuestion();
+    }
+
+    document.getElementById("newQuestion").addEventListener("click", newQuestion);
+    newQuestion();
+  </script>
+</body>
+</html>
